@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chanason Jansamak - Computer Engineering</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #6a0dad, #ffd700);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(0,0,0,0.7);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffd700;
+    }
+
+    h1, h2, h3 {
+      margin: 10px 0;
+    }
+
+    .edit-btn {
+      padding: 8px 15px;
+      margin-top: 10px;
+      background-color: #ffd700;
+      color: #6a0dad;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .edit-btn:hover {
+      background-color: #fff;
+      color: #6a0dad;
+    }
+
+    input[type="text"] {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: none;
+      margin-top: 5px;
+      font-size: 16px;
+      width: 90%;
+    }
+
+    .social-links a {
+      margin-right: 15px;
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .section {
+      margin-top: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <img id="profileImage" class="profile-pic" src="https://via.placeholder.com/150" alt="Profile Picture">
+      <h1 id="profileName">Chanason Jansamak</h1>
+      <h2>Computer Engineering</h2>
+      <h3>About Me</h3>
+      <p id="aboutMeText">นี่คือข้อความแนะนำตัวคุณ สามารถแก้ไขได้</p>
+
+      <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+      </div>
+
+      <button class="edit-btn" onclick="toggleEdit()">แก้ไขโปรไฟล์</button>
+
+      <!-- Edit Section -->
+      <div id="editSection" class="hidden">
+        <label>ชื่อ: </label>
+        <input type="text" id="nameInput" placeholder="ใส่ชื่อของคุณ"><br><br>
+
+        <label>รูปโปรไฟล์: </label>
+        <input type="file" id="imageInput" accept="image/*"><br><br>
+
+        <label>About Me: </label>
+        <input type="text" id="aboutInput" placeholder="ข้อความแนะนำตัวคุณ"><br><br>
+
+        <button class="edit-btn" onclick="saveProfile()">บันทึก</button>
+      </div>
+    </div>
+
+    <!-- Additional Sections -->
+    <div class="section">
+      <h3>Education</h3>
+      <ul>
+        <li>Bachelor of Computer Engineering - Your University</li>
+        <li>Relevant Courses: Algorithms, Embedded Systems, Networking</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Skills</h3>
+      <ul>
+        <li>Programming: Python, C++, JavaScript</li>
+        <li>Web Development: HTML, CSS, React</li>
+        <li>Embedded Systems & IoT</li>
+        <li>Database: MySQL, MongoDB</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Projects</h3>
+      <ul>
+        <li>Smart Home Automation System</li>
+        <li>Portfolio Website with Interactive Features</li>
+        <li>Embedded Sensor Network for Monitoring</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Contact</h3>
+      <ul>
+        <li>Email: chanason@example.com</li>
+        <li>Phone: +66 123 456 789</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    // โหลดข้อมูลจาก LocalStorage
+    window.onload = function() {
+      const savedName = localStorage.getItem('profileName');
+      const savedImage = localStorage.getItem('profileImage');
+      const savedAbout = localStorage.getItem('aboutMe');
+
+      if(savedName) document.getElementById('profileName').innerText = savedName;
+      if(savedImage) document.getElementById('profileImage').src = savedImage;
+      if(savedAbout) document.getElementById('aboutMeText').innerText = savedAbout;
+    }
+
+    function toggleEdit() {
+      const editSection = document.getElementById('editSection');
+      editSection.classList.toggle('hidden');
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('nameInput').value;
+      const about = document.getElementById('aboutInput').value;
+      const imageInput = document.getElementById('imageInput').files[0];
+
+      if(name) {
+        document.getElementById('profileName').innerText = name;
+        localStorage.setItem('profileName', name);
+      }
+
+      if(about) {
+        document.getElementById('aboutMeText').innerText = about;
+        localStorage.setItem('aboutMe', about);
+      }
+
+      if(imageInput) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('profileImage').src = e.target.result;
+          localStorage.setItem('profileImage', e.target.result);
+        }
+        reader.readAsDataURL(imageInput);
+      }
+
+      toggleEdit(); // ปิดหน้าแก้ไข
+    }
+  </script>
+</body>
+</html>
